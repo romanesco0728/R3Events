@@ -45,7 +45,7 @@ jobs:
 
   build-package:
     needs: validate-version
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     permissions:
       contents: read
@@ -90,7 +90,7 @@ jobs:
   publish-package:
     if: github.event.inputs.dry-run == 'false'
     needs: build-package
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 5
     permissions:
       packages: write
@@ -133,7 +133,7 @@ jobs:
   attest-artifacts:
     if: github.event.inputs.dry-run == 'false'
     needs: build-package
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 5
     permissions:
       attestations: write
@@ -153,7 +153,7 @@ jobs:
   create-release:
     if: github.event.inputs.dry-run == 'false'
     needs: [attest-artifacts, publish-package]
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 5
     permissions:
       contents: write
