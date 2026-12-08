@@ -5,7 +5,7 @@ version: 'v0.0.3'
 workflows:
     '.github/workflows/ci-workflows.yml':
         - 'actions/checkout@v7.0.0'
-        - 'aquaproj/aqua-installer@v4.1.0'
+        - 'aquaproj/aqua-installer@v4.1.1'
     '.github/workflows/ci.yml':
         - 'actions/checkout@v7.0.0'
         - 'actions/setup-dotnet@v6.1.0'
@@ -18,7 +18,7 @@ workflows:
         - 'nuget/login@v1.2.0'
     '.github/workflows/update-aqua-checksum.yml':
         - 'actions/checkout@v7.0.0'
-        - 'aquaproj/aqua-installer@v4.1.0'
+        - 'aquaproj/aqua-installer@v4.1.1'
         - 'autofix-ci/action@v1.3.4'
 dependencies:
     'actions/attest@v4.2.2':
@@ -46,9 +46,9 @@ dependencies:
         commit: 'sha1-bbbca2ddaa5d8feaa63e36b76fdaad77386f024f'
         owner_id: 44036562
         repo_id: 192625955
-    'aquaproj/aqua-installer@v4.1.0':
-        ref: 'v4.1.0'
-        commit: 'sha1-82d0e83878a8657c4a6f2ff1755d3bfbfc67f329'
+    'aquaproj/aqua-installer@v4.1.1':
+        ref: 'v4.1.1'
+        commit: 'sha1-611554c6f0137ba41c8dd15aca8bee82504ea461'
         owner_id: 95116411
         repo_id: 400140776
     'autofix-ci/action@v1.3.4':

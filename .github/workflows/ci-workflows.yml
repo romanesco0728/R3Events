@@ -37,7 +37,7 @@ jobs:
       - name: Install actions-lock
         run: gh extension install github/gh-actions-lock --pin v0.5.1
 
-      - uses: aquaproj/aqua-installer@v4.1.0
+      - uses: aquaproj/aqua-installer@v4.1.1
         with:
           aqua_version: v2.66.1
 
