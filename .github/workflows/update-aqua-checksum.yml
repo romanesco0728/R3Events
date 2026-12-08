@@ -1,0 +1,31 @@
+name: autofix.ci
+
+on:
+  pull_request:
+    paths:
+      - 'aqua.yaml'
+      - 'aqua-checksums.json'
+
+permissions: {}
+
+jobs:
+  update:
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    permissions: {}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.0
+        with:
+          persist-credentials: false
+
+      - name: Install aqua
+        uses: aquaproj/aqua-installer@v4.1.0
+        with:
+          aqua_version: v2.66.1
+
+      - name: Update checksums
+        run: aqua update-checksum -prune
+
+      - name: Apply checksum updates
+        uses: autofix-ci/action@v1.3.4

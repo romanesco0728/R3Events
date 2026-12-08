@@ -16,6 +16,10 @@ workflows:
         - 'actions/setup-dotnet@v6.1.0'
         - 'actions/upload-artifact@v7.0.0'
         - 'nuget/login@v1.2.0'
+    '.github/workflows/update-aqua-checksum.yml':
+        - 'actions/checkout@v7.0.0'
+        - 'aquaproj/aqua-installer@v4.1.0'
+        - 'autofix-ci/action@v1.3.4'
 dependencies:
     'actions/attest@v4.2.2':
         ref: 'v4.2.2'
@@ -47,6 +51,11 @@ dependencies:
         commit: 'sha1-82d0e83878a8657c4a6f2ff1755d3bfbfc67f329'
         owner_id: 95116411
         repo_id: 400140776
+    'autofix-ci/action@v1.3.4':
+        ref: 'v1.3.4'
+        commit: 'sha1-c5b2d67aa2274e7b5a18224e8171550871fc7e4a'
+        owner_id: 114818642
+        repo_id: 544055925
     'nuget/login@v1.2.0':
         ref: 'v1.2.0'
         commit: 'sha1-8d196754b4036150537f80ac539e15c2f1028841'
