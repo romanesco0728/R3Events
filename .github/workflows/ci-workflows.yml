@@ -39,6 +39,8 @@ jobs:
       - parallel:
           - name: Verify Actions lockfile
             run: gh actions-lock --verify
+            env:
+              GH_TOKEN: ${{ github.token }}
 
           - name: Run actionlint
             run: actionlint -color -oneline
