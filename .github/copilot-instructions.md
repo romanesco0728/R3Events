@@ -8,7 +8,6 @@ Use these skills when working in this repository:
 
 | Skill | When to use |
 |---|---|
-| `dotnet10` | Looking up C# 14 / .NET 10 new features (`partial event`, extension members, field-backed properties, etc.) |
 | `csharp-mstest` | Writing or reviewing MSTest unit tests (assertion APIs, data-driven tests, lifecycle) |
 
 ## Key Conventions

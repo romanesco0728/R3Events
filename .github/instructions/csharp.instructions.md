@@ -6,7 +6,8 @@ applyTo: '**/*.cs'
 # C# Development
 
 ## C# Instructions
-- Always use the latest version C#, currently C# 14 features.
+- Use C# 15 features proactively when they improve clarity, safety, or maintainability.
+- Respect each project's configured `LangVersion`. Use only syntax supported by that version; projects intentionally targeting an older language version (such as compatibility tests) must remain compatible with it.
 - Write clear and concise comments for each function.
 
 ## General Instructions
