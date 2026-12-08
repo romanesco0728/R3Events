@@ -8,8 +8,10 @@ namespace TestApp
 {
     class C1
     {
+#pragma warning disable S3264 // These events are generator inputs, not runtime event sources.
         public event EventHandler? MyEvent1;
         public event CancelEventHandler? MyEvent2;
+#pragma warning restore S3264
     }
 
     // Test the new generic attribute syntax (C# 11+)
@@ -22,7 +24,9 @@ namespace TestApp
     // use generic syntax when C# 11+ is available
     class C2
     {
+#pragma warning disable S3264 // This event is a generator input, not a runtime event source.
         public event EventHandler? MyEvent3;
+#pragma warning restore S3264
     }
 
     [R3Event<C2>]
@@ -30,7 +34,7 @@ namespace TestApp
     {
     }
 
-    class Program
+    static class Program
     {
         static void Main()
         {
@@ -41,8 +45,8 @@ namespace TestApp
             var c2 = new C2();
 
             // Use the generated extension methods
-            var subscription1 = c1.MyEvent1AsObservable().Subscribe(_ => Console.WriteLine("Event1 fired"));
-            var subscription2 = c2.MyEvent3AsObservable().Subscribe(_ => Console.WriteLine("Event3 fired"));
+            using var subscription1 = c1.MyEvent1AsObservable().Subscribe(_ => Console.WriteLine("Event1 fired"));
+            using var subscription2 = c2.MyEvent3AsObservable().Subscribe(_ => Console.WriteLine("Event3 fired"));
 
             Console.WriteLine("Both attribute variants work!");
         }

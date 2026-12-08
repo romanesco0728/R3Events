@@ -40,4 +40,6 @@ public sealed class R3EventAttribute(Type type) : Attribute
 /// </remarks>
 [AttributeUsage(AttributeTargets.Class, Inherited = false, AllowMultiple = false)]
 [System.Diagnostics.Conditional("R3EVENTS_ATTRIBUTE_USAGES")]
+#pragma warning disable S2326 // T is consumed by the source generator as the attribute's type argument.
 public sealed class R3EventAttribute<T> : Attribute;
+#pragma warning restore S2326

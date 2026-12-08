@@ -10,6 +10,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="SonarAnalyzer.CSharp" />
     <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Workspaces">
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>

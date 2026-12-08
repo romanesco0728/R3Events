@@ -6,6 +6,7 @@ namespace ConsoleApp1.Samples
 {
     internal class C1
     {
+#pragma warning disable S3264 // These events are generator inputs, not runtime event sources.
 #nullable disable
         public event EventHandler MyEvent1;
         public event EventHandler<CancelEventArgs> MyGenericEvent1;
@@ -20,5 +21,6 @@ namespace ConsoleApp1.Samples
 
         // 出力対象外
         public static event EventHandler? MyStaticEvent2;
+#pragma warning restore S3264
     }
 }

@@ -83,25 +83,6 @@ internal static class R3EventsGeneratorParsing
     }
 
     /// <summary>
-    /// Parses the provided generator attribute context (generic variant) to extract diagnostic location information.
-    /// </summary>
-    /// <remarks>This method throws an <see cref="OperationCanceledException"/> if the cancellation token is signaled.</remarks>
-    /// <param name="ctx">The generator attribute syntax context containing the target symbol, node, and associated attributes.</param>
-    /// <param name="cancellationToken">A cancellation token that can be used to cancel the parsing operation.</param>
-    /// <returns>A <see cref="ParsedDiagnosticProperty"/> instance containing class metadata and location information for diagnostics.</returns>
-    internal static ParsedDiagnosticProperty ParseGenericDiagnostic(GeneratorAttributeSyntaxContext ctx, CancellationToken cancellationToken)
-    {
-        cancellationToken.ThrowIfCancellationRequested();
-
-        var classSymbol = (INamedTypeSymbol)ctx.TargetSymbol;
-        var classDeclaration = (ClassDeclarationSyntax)ctx.TargetNode;
-        var attrib = ctx.Attributes[0];
-        var attributeLocation = attrib.ApplicationSyntaxReference?.GetSyntax(cancellationToken).GetLocation() ?? Location.None;
-
-        return BuildParsedDiagnosticProperty(classSymbol, classDeclaration, attributeLocation);
-    }
-
-    /// <summary>
     /// Builds a parsed property model from class/attribute context shared by generic and non-generic attributes.
     /// </summary>
     /// <param name="classSymbol">The attributed class symbol.</param>

@@ -21,6 +21,7 @@ internal static class R3EventsGeneratorGeneration
     /// An array containing information about each public, non-static event declared in the target type.
     /// The array is ordered by event name and will be empty if no such events are found.
     /// </returns>
+#pragma warning disable S3267 // The two-pass count/fill avoids an intermediate collection allocation.
     internal static EquatableArray<GeneratedMethodInfo> ExtractGeneratedMethods(INamedTypeSymbol targetType, INamedTypeSymbol? obsoleteAttributeType)
     {
         var members = targetType.GetMembers();
@@ -48,6 +49,7 @@ internal static class R3EventsGeneratorGeneration
         Array.Sort(methodInfos, static (a, b) => string.Compare(a.EventName, b.EventName, StringComparison.Ordinal));
         return new(methodInfos);
     }
+#pragma warning restore S3267
 
     /// <summary>
     /// Builds the generation model for a single event symbol, including observable element type and delegate information.
@@ -183,6 +185,7 @@ internal static class R3EventsGeneratorGeneration
     /// <returns>The first matching <see cref="AttributeData"/>, or <see langword="null"/> if no obsolete attribute is present.</returns>
     private static AttributeData? FindObsoleteAttribute(ISymbol symbol, INamedTypeSymbol? obsoleteAttributeType)
     {
+#pragma warning disable S3267 // Avoid LINQ iterator/delegate allocations during generator analysis.
         foreach (var attribute in symbol.GetAttributes())
         {
             if (SymbolEqualityComparer.Default.Equals(attribute.AttributeClass, obsoleteAttributeType))
@@ -192,6 +195,7 @@ internal static class R3EventsGeneratorGeneration
         }
 
         return null;
+#pragma warning restore S3267
     }
 
     /// <summary>
