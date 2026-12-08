@@ -186,6 +186,7 @@ public static class CSharpGeneratorRunnerCore
             .Distinct(global::System.StringComparer.OrdinalIgnoreCase);
 
         var references = systemAssemblies
+            .Append(typeof((int, int)).Assembly.Location)
             .Append(typeof(global::R3.Observable).Assembly.Location)
             .Append(typeof(global::R3Events.R3EventAttribute).Assembly.Location)
             .Select(path => MetadataReference.CreateFromFile(path))
