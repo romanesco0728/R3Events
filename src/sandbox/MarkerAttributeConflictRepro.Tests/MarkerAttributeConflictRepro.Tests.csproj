@@ -9,6 +9,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="SonarAnalyzer.CSharp" />
     <ProjectReference Include="..\MarkerAttributeConflictRepro.Library\MarkerAttributeConflictRepro.Library.csproj" />
     <ProjectReference Include="..\..\main\R3EventsGenerator\R3EventsGenerator.csproj">
       <OutputItemType>Analyzer</OutputItemType>

@@ -26,13 +26,9 @@ public class R3EventsGenerator : IIncrementalGenerator
 
             foreach (var tree in compilation.SyntaxTrees)
             {
-                if (tree.Options is CSharpParseOptions parseOptions)
-                {
-                    if (parseOptions.LanguageVersion > maxLanguageVersion)
-                    {
-                        maxLanguageVersion = parseOptions.LanguageVersion;
-                    }
-                }
+                if (tree.Options is CSharpParseOptions parseOptions
+                    && parseOptions.LanguageVersion > maxLanguageVersion)
+                    maxLanguageVersion = parseOptions.LanguageVersion;
             }
 
             return maxLanguageVersion;
@@ -84,7 +80,7 @@ public class R3EventsGenerator : IIncrementalGenerator
                     cancellationToken.ThrowIfCancellationRequested();
                     return node is ClassDeclarationSyntax { AttributeLists.Count: > 0 };
                 },
-                transform: static (ctx, cancellationToken) => R3EventsGeneratorParsing.ParseGenericDiagnostic(ctx, cancellationToken)
+                transform: static (ctx, cancellationToken) => R3EventsGeneratorParsing.ParseDiagnostic(ctx, cancellationToken)
                 )
             .WithTrackingName("R3Events.GenericDiag.0_CreateSyntaxProvider");
 

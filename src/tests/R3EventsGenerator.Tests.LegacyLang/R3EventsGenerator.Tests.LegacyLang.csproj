@@ -9,6 +9,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="SonarAnalyzer.CSharp" />
     <PackageReference Include="MSTest" />
     <PackageReference Include="R3" />
     <PackageReference Include="Microsoft.CodeAnalysis.CSharp" />

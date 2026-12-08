@@ -1,10 +1,13 @@
 ﻿// See https://aka.ms/new-console-template for more information
 using System;
 
-static class Program
+namespace ConsoleApp1
 {
-    static void Main()
+    static class Program
     {
-        Console.WriteLine("Hello, World!");
+        static void Main()
+        {
+            Console.WriteLine("Hello, World!");
+        }
     }
 }

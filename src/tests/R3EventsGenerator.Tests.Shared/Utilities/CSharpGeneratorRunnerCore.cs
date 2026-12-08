@@ -41,6 +41,8 @@ public static class CSharpGeneratorRunnerCore
         NullableContextOptions nullableContextOptions = NullableContextOptions.Disable)
     {
         InitializeCompilation();
+        var initializedCompilation = baseCompilation
+            ?? throw new InvalidOperationException("The baseline compilation was not initialized.");
 
         preprocessorSymbols ??= ["NET8_0_OR_GREATER"];
         var parseOptions = new CSharpParseOptions(languageVersion, preprocessorSymbols: preprocessorSymbols);
@@ -52,8 +54,8 @@ public static class CSharpGeneratorRunnerCore
             driver = (CSharpGeneratorDriver)driver.WithUpdatedAnalyzerConfigOptions(options);
         }
 
-        var compilation = baseCompilation!
-            .WithOptions(((CSharpCompilationOptions)baseCompilation!.Options).WithNullableContextOptions(nullableContextOptions))
+        var compilation = initializedCompilation
+            .WithOptions(((CSharpCompilationOptions)initializedCompilation.Options).WithNullableContextOptions(nullableContextOptions))
             .AddSyntaxTrees(CSharpSyntaxTree.ParseText(source, parseOptions));
         driver.RunGeneratorsAndUpdateCompilation(compilation, out var newCompilation, out var diagnostics);
 
@@ -71,6 +73,8 @@ public static class CSharpGeneratorRunnerCore
         NullableContextOptions nullableContextOptions = NullableContextOptions.Disable)
     {
         InitializeCompilation();
+        var initializedCompilation = baseCompilation
+            ?? throw new InvalidOperationException("The baseline compilation was not initialized.");
 
         preprocessorSymbols ??= ["NET8_0_OR_GREATER"];
         var parseOptions = new CSharpParseOptions(languageVersion, preprocessorSymbols: preprocessorSymbols);
@@ -82,8 +86,8 @@ public static class CSharpGeneratorRunnerCore
             driver = (CSharpGeneratorDriver)driver.WithUpdatedAnalyzerConfigOptions(options);
         }
 
-        var compilation = baseCompilation!
-            .WithOptions(((CSharpCompilationOptions)baseCompilation!.Options).WithNullableContextOptions(nullableContextOptions))
+        var compilation = initializedCompilation
+            .WithOptions(((CSharpCompilationOptions)initializedCompilation.Options).WithNullableContextOptions(nullableContextOptions))
             .AddSyntaxTrees(CSharpSyntaxTree.ParseText(source, parseOptions));
         driver = (CSharpGeneratorDriver)driver.RunGenerators(compilation);
         var runResult = driver.GetRunResult();
