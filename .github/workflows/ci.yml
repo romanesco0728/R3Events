@@ -13,7 +13,6 @@ on:
 env:
   DOTNET_NOLOGO: true
   DOTNET_CLI_TELEMETRY_OPTOUT: true
-  DOTNET_VERSION: 11.0.x
   SLNX_PATH: ${{ github.workspace }}/src/R3EventsGenerator.slnx
 
 defaults:
@@ -30,7 +29,7 @@ jobs:
       - name: Setup .NET SDK
         uses: actions/setup-dotnet@v6.1.0
         with:
-          dotnet-version: ${{ env.DOTNET_VERSION }}
+          dotnet-version: 11.0.100
 
       - name: Checkout
         uses: actions/checkout@v7.0.0
@@ -62,7 +61,7 @@ jobs:
       - name: Setup .NET SDK
         uses: actions/setup-dotnet@v6.1.0
         with:
-          dotnet-version: ${{ env.DOTNET_VERSION }}
+          dotnet-version: 11.0.100
 
       - name: Checkout
         uses: actions/checkout@v7.0.0
