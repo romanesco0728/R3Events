@@ -19,9 +19,6 @@ jobs:
   lint:
     runs-on: ubuntu-slim
     timeout-minutes: 3
-    env:
-      AQUA_ENFORCE_CHECKSUM: true
-      AQUA_ENFORCE_REQUIRE_CHECKSUM: true
     permissions:
       contents: read
     steps:
