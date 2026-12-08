@@ -18,6 +18,10 @@ jobs:
         uses: actions/checkout@v7.0.0
         with:
           persist-credentials: false
+          sparse-checkout: |
+            /aqua.yaml
+            /aqua-checksums.json
+          sparse-checkout-cone-mode: false
 
       - name: Install aqua
         uses: aquaproj/aqua-installer@v4.1.1
