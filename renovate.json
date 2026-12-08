@@ -1,8 +1,9 @@
 {
   "extends": [
+    "config:recommended",
     "github>aquaproj/aqua-renovate-config#2.15.0"
   ],
-  "enabledManagers": ["github-actions", "nuget", "regex"],
+  "enabledManagers": ["github-actions", "nuget", "custom.regex"],
   "packageRules": [
     {
       "matchManagers": ["github-actions", "nuget"],
@@ -17,6 +18,11 @@
     {
       "matchPackageNames": ["aquaproj/aqua-registry"],
       "extends": ["schedule:earlyMondays"]
+    },
+    {
+      "matchManagers": ["custom.regex"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "automerge": true
     }
   ]
 }
