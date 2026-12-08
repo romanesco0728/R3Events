@@ -49,9 +49,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: ubuntu-24.04
+          - os: ubuntu-26.04
             target_framework: net10.0
-          - os: ubuntu-24.04
+          - os: ubuntu-26.04
             target_framework: net11.0
           - os: windows-2025
             target_framework: net48
