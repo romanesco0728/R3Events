@@ -3,7 +3,25 @@
     "config:recommended",
     "github>aquaproj/aqua-renovate-config#2.15.0"
   ],
+  "constraints": {
+    "ghActionsLock": "v0.5.1"
+  },
   "enabledManagers": ["github-actions", "nuget", "custom.regex"],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        ".github/workflows/ci-workflows.yml",
+        "renovate.json"
+      ],
+      "matchStrings": [
+        "gh extension install github/gh-actions-lock --pin (?<currentValue>v[0-9]+\\.[0-9]+\\.[0-9]+)",
+        "\"ghActionsLock\": \"(?<currentValue>v[0-9]+\\.[0-9]+\\.[0-9]+)\""
+      ],
+      "depNameTemplate": "github/gh-actions-lock",
+      "datasourceTemplate": "github-releases"
+    }
+  ],
   "packageRules": [
     {
       "matchManagers": ["github-actions", "nuget"],
