@@ -15,7 +15,7 @@ defaults:
     shell: bash
 
 jobs:
-  actionlint:
+  lint:
     runs-on: ubuntu-slim
     timeout-minutes: 3
     permissions:
