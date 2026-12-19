@@ -26,7 +26,7 @@ jobs:
       - name: Install aqua
         uses: aquaproj/aqua-installer@v4.1.1
         with:
-          aqua_version: v2.66.2
+          aqua_version: v2.66.3
 
       - name: Update checksums
         run: aqua update-checksum -prune
