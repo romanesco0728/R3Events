@@ -6,7 +6,11 @@ namespace R3EventsGenerator.Tests.Shared.Utilities;
 
 public static class CSharpGeneratorRunnerCore
 {
+#if NET9_0_OR_GREATER
+    private static readonly System.Threading.Lock SyncRoot = new();
+#else
     private static readonly object SyncRoot = new();
+#endif
     private static Compilation? baseCompilation;
 
     /// <summary>
