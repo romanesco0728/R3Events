@@ -14,6 +14,7 @@
     <PackageReference Include="R3" />
     <PackageReference Include="Microsoft.CodeAnalysis.CSharp" />
     <PackageReference Include="Shouldly" />
+    <!-- MSTest's CodeCoverage dependency brings a vulnerable System.Text.Json; pin the patched version centrally. -->
     <PackageReference Include="System.Text.Json" />
   </ItemGroup>
 
