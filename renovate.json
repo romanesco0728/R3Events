@@ -41,6 +41,10 @@
       "matchManagers": ["custom.regex"],
       "matchUpdateTypes": ["minor", "patch"],
       "automerge": true
+    },
+    {
+      "matchFileNames": ["aqua.yaml"],
+      "automerge": false
     }
   ]
 }
