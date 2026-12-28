@@ -1,4 +1,4 @@
-name: (Reusable) CI .NET
+name: (Reusable) CI Source
 
 on:
   workflow_call:

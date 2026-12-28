@@ -3,7 +3,7 @@
 # Docs: https://gh.io/actions-lockfile
 version: 'v0.0.3'
 workflows:
-    '.github/workflows/_ci-dotnet.yml':
+    '.github/workflows/_ci-src.yml':
         - 'actions/checkout@v7.0.0'
         - 'actions/setup-dotnet@v6.1.0'
     '.github/workflows/_ci-workflows.yml':

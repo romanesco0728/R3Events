@@ -18,7 +18,7 @@ jobs:
       contents: read
       pull-requests: read
     outputs:
-      dotnet: ${{ steps.filter.outputs.dotnet }}
+      src: ${{ steps.filter.outputs.src }}
       workflow_checks: ${{ steps.filter.outputs.workflow_checks }}
       aqua: ${{ steps.filter.outputs.aqua }}
     steps:
@@ -34,10 +34,10 @@ jobs:
         with:
           base: ${{ github.ref_name }}
           filters: |
-            dotnet:
+            src:
               - 'src/**'
               - '.github/workflows/ci.yml'
-              - '.github/workflows/_ci-dotnet.yml'
+              - '.github/workflows/_ci-src.yml'
             workflow_checks:
               - '.github/workflows/**'
               - 'aqua.yaml'
@@ -46,10 +46,10 @@ jobs:
               - 'aqua.yaml'
               - 'aqua-checksums.json'
 
-  dotnet:
+  src:
     needs: changes
-    if: github.event_name == 'workflow_dispatch' || needs.changes.outputs.dotnet == 'true'
-    uses: ./.github/workflows/_ci-dotnet.yml
+    if: github.event_name == 'workflow_dispatch' || needs.changes.outputs.src == 'true'
+    uses: ./.github/workflows/_ci-src.yml
     permissions:
       contents: read
 
@@ -75,7 +75,7 @@ jobs:
     permissions: {}
     needs:
       - changes
-      - dotnet
+      - src
       - workflow-checks
       - update-aqua-checksum
     steps:
