@@ -34,7 +34,7 @@ jobs:
           sparse-checkout-cone-mode: false
 
       - name: Install aqua
-        uses: aquaproj/aqua-installer@v4.1.1
+        uses: aquaproj/aqua-installer@v4.2.1
         if: steps.changes.outputs.aqua == 'true'
         with:
           aqua_version: v2.66.7
