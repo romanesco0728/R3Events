@@ -48,14 +48,14 @@ jobs:
 
   src:
     needs: changes
-    if: github.event_name == 'workflow_dispatch' || needs.changes.outputs.src == 'true'
+    if: always() && (github.event_name == 'workflow_dispatch' || needs.changes.outputs.src == 'true')
     uses: ./.github/workflows/_ci-src.yml
     permissions:
       contents: read
 
   workflow-checks:
     needs: changes
-    if: github.event_name == 'workflow_dispatch' || needs.changes.outputs.workflow_checks == 'true'
+    if: always() && (github.event_name == 'workflow_dispatch' || needs.changes.outputs.workflow_checks == 'true')
     uses: ./.github/workflows/_ci-workflows.yml
     permissions:
       contents: read
