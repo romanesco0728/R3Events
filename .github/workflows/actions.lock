@@ -3,12 +3,15 @@
 # Docs: https://gh.io/actions-lockfile
 version: 'v0.0.3'
 workflows:
-    '.github/workflows/ci-workflows.yml':
+    '.github/workflows/_ci-src.yml':
+        - 'actions/checkout@v7.0.0'
+        - 'actions/setup-dotnet@v6.1.0'
+    '.github/workflows/_ci-workflows.yml':
         - 'actions/checkout@v7.0.0'
         - 'aquaproj/aqua-installer@v4.2.1'
     '.github/workflows/ci.yml':
         - 'actions/checkout@v7.0.0'
-        - 'actions/setup-dotnet@v6.1.0'
+        - 'dorny/paths-filter@v4.0.0'
     '.github/workflows/publish.yml':
         - 'actions/attest@v4.2.2'
         - 'actions/checkout@v7.0.0'
@@ -56,6 +59,11 @@ dependencies:
         commit: 'sha1-c5b2d67aa2274e7b5a18224e8171550871fc7e4a'
         owner_id: 114818642
         repo_id: 544055925
+    'dorny/paths-filter@v4.0.0':
+        ref: 'v4.0.0'
+        commit: 'sha1-9d7afb8d214ad99e78fbd4247752c4caed2b6e4c'
+        owner_id: 1588572
+        repo_id: 265601040
     'nuget/login@v1.2.0':
         ref: 'v1.2.0'
         commit: 'sha1-8d196754b4036150537f80ac539e15c2f1028841'
